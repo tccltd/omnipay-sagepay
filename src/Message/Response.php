@@ -99,7 +99,7 @@ class Response extends AbstractResponse implements RedirectResponseInterface, Co
             if ($creq = $this->getDataItem('CReq')) {
                 return [
                     'creq' => $creq,
-                    'threeDSSessionData' => $this->getVPSTxId(),
+                    'threeDSSessionData' => base64_encode($this->getVPSTxId()),
                 ];
             }
 

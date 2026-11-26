@@ -351,6 +351,14 @@ trait GatewayParamsTrait
      */
     public function setBrowserColorDepth($value)
     {
+        // If not one of the accepted values, round down to nearest acceptable value.
+        // SagePay does not currently implement this rounding automatically (as of 2022-07-15).
+        foreach ([48, 32, 24, 16, 15, 8, 4, 1] as $allowedValue) {
+            if ($value >= $allowedValue) {
+                $value = $allowedValue;
+                break;
+            }
+        }
         return $this->setParameter('BrowserColorDepth', $value);
     }
 

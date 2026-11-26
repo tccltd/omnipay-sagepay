@@ -37,6 +37,7 @@ class DirectCompleteAuthorizeRequest extends AbstractRequest
                 throw new InvalidResponseException('3DSecure: Missing CRes');
             }
 
+            $VPSTxId = base64_decode($VPSTxId);
             return compact('CRes', 'VPSTxId');
         }
 
