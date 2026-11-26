@@ -125,10 +125,10 @@ class DirectAuthorizeRequest extends AbstractRequest
     }
 
     /**
-     * SagePay throws an error if passed an IPv6 address.
-     * Filter out addresses that are not IPv4 format.
+     * SagePay throws an error if passed an IPv6 address, but protocol 4.0 (3DSv2) requires an IP address.
+     * Any address that is not in IPv4 format is therefore replaced with 0.0.0.0.
      *
-     * @return string|null The IPv4 IP addess string or null if not available in this format.
+     * @return string|null The IPv4 address, 0.0.0.0 if the address is not IPv4, or null if not available.
      */
     public function getClientIp()
     {
@@ -136,7 +136,7 @@ class DirectAuthorizeRequest extends AbstractRequest
 
         // OmniPay core could do with a helper for this.
         if (! is_null($ip) && ! preg_match('/^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$/', $ip)) {
-            $ip = null;
+            $ip = '0.0.0.0';
         }
 
         return $ip;
